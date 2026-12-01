@@ -1,7 +1,7 @@
 // Kid journey: Today → Capture my day → Study → Practice → Fix → Test goal → Trophy room.
 // Designed from Amogh's side: one clear next step, everything else one tap away.
 import { useEffect, useMemo, useState } from 'react';
-import { Icon, Tile } from './icons';
+import { Icon, Tile, HeroArt } from './icons';
 import { Modal, PageHead, QuizRunner, useDesktop } from './components';
 import { MissionCheck, LogModal } from './Student';
 import { EventModal } from './Shared';
@@ -124,8 +124,9 @@ function GoalHero({ F, onOpen }) {
   const ring = goal ? Math.min(100, Math.round((pct / goal) * 100)) : pct;
   return (
     <button className="j-hero" onClick={onOpen}>
+      <Tile icon="target" tone="amber" />
       <svg width="52" height="52" viewBox="0 0 52 52" className="j-ring"><circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="6" /><circle cx="26" cy="26" r="21" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeDasharray={`${(ring / 100) * 132} 132`} transform="rotate(-90 26 26)" /></svg>
-      <div className="j-hero-txt">
+      <div className="j-hero-txt" style={{ order: -0 }}>
         <b>{t.title} · {gap === 0 ? 'today' : gap === 1 ? 'tomorrow' : new Date(t.date).toLocaleDateString('en-IN', { weekday: 'long' })}</b>
         <small>{goal ? (r ? (pct >= goal ? `Goal ${goal}% · you’re at ${pct}% — on track!` : `Goal ${goal}% · you’re at ${pct}% — ${goal - pct} to go`) : `Goal ${goal}% · practise to see where you are`)
           : 'Tap to set your goal for this test'}</small>
@@ -147,6 +148,7 @@ export function KidToday({ F, go }) {
   const [modal, setModal] = useState(null);
   const [busy, setBusy] = useState(false);
   const streak = currentStreak(F.days, today);
+  const greet = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening';
   const energy = day.energy || '';
   const count = energyCount(F, energy);
   const fix = openFixits(F, today).length;
@@ -180,7 +182,6 @@ export function KidToday({ F, go }) {
 
   const journey = (
     <div className="card j-card">
-      <div className="j-h"><b>Today’s journey</b><span className="muted small-text">{doneN === 5 ? 'All done — free time!' : `${doneN} of 5 · then free time`}</span></div>
       {steps.map((s, i) => {
         const done = !!day[s.key];
         const isNext = next && next.key === s.key;
@@ -208,10 +209,21 @@ export function KidToday({ F, go }) {
 
   return (
     <div className="j-page">
-      <div className="j-top">
-        <div><small className="muted">Hey {firstName(F)}</small><h1>How’s your energy?</h1></div>
-        <button className="j-streak" onClick={() => go('badges')}><Icon name="flame" size={15} /> {streak}</button>
+      <div className="k-hero">
+        <div className="hero-txt">
+          <span>{greet}</span>
+          <h1>{firstName(F)} 👋</h1>
+          <small>{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</small>
+        </div>
+        <HeroArt />
       </div>
+      <GoalHero F={F} onOpen={() => setModal('goal')} />
+      <div className="k-trio">
+        <button className="k-stat a" onClick={() => go('badges')}><span className="tile"><Icon name="flame" size={19} /></span><small>Streak</small><b>{streak} day{streak === 1 ? '' : 's'}</b></button>
+        <button className="k-stat g" onClick={() => next && next.go()}><span className="tile" style={{ color: '#1f9d55' }}><Icon name="check" size={19} /></span><small>Today</small><b>{doneN} of 5</b></button>
+        <button className="k-stat r" onClick={() => run(() => buildRevise(F))}><span className="tile" style={{ color: '#e5484d' }}><Icon name="target" size={19} /></span><small>Fix-its</small><b>{fix}</b></button>
+      </div>
+      <div className="k-sec"><h2>How’s your energy?</h2></div>
       <div className="seg j-energy">{ENERGY.map(([k, l]) => <button key={k} className={energy === k ? 'on' : ''} onClick={() => setDay(F.family.id, today, { energy: k })}>{l}</button>)}</div>
       {energy && <p className="muted small-text j-energy-tip">{energy === 'tired' ? `Short day: ${count} practice questions. Rest well tonight.` : energy === 'pumped' ? `Let’s go — ${count} questions today. Try a bonus Explore session after.` : `Normal day: ${count} practice questions.`}</p>}
 
@@ -219,7 +231,7 @@ export function KidToday({ F, go }) {
 
       <div className={desktop ? 'j-grid' : ''}>
         <div>
-          <GoalHero F={F} onOpen={() => setModal('goal')} />
+          <div className="k-sec"><h2>Today’s journey</h2><span className="muted small-text">{doneN === 5 ? 'All done — free time!' : `${doneN} of 5 · then free time`}</span></div>
           {journey}
           {!desktop && <HeadsUpList F={F} me={me} list={hu} />}
           {!desktop && trophies}

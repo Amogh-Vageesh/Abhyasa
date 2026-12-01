@@ -1268,53 +1268,6 @@ button.primary, .button.primary, .seg button.on, .daypick button.on { box-shadow
 @media (min-width: 960px) { :root[data-theme="dark"] .topnav-links button.on { background: var(--raise) !important; color: #f2b45a !important; } }
 
 /* =====================================================================
-   v29: white page everywhere (phone + web), neutral greys instead of
-   Kosha's warm cream tints; Kosha font, cards, corners and orange stay.
-   ===================================================================== */
-:root:not([data-theme="dark"]) {
-  --bg: #ffffff; --raise: #f4f4f5; --rule: #e7e7ea; --rule2: #eeeef0;
-  --w-page: #ffffff; --w-line: #ebebee; --w-line2: #f1f1f3;
-}
-:root:not([data-theme="dark"]) body, :root:not([data-theme="dark"]) .app { background: #ffffff !important; }
-:root:not([data-theme="dark"]) .bgv-plain { background: #ffffff !important; }
-@media (max-width: 959px) {
-  :root:not([data-theme="dark"]) .card, :root:not([data-theme="dark"]) .stat, :root:not([data-theme="dark"]) .subj,
-  :root:not([data-theme="dark"]) .hub-tile, :root:not([data-theme="dark"]) .pc-card, :root:not([data-theme="dark"]) .kpis > div,
-  :root:not([data-theme="dark"]) .quick button, :root:not([data-theme="dark"]) .classes button { border-color: #ebebee !important; box-shadow: 0 4px 14px rgba(20,20,40,.045) !important; }
-  :root:not([data-theme="dark"]) .appbar .icon-btn { border-color: #e7e7ea; }
-  :root:not([data-theme="dark"]) .nav { border-top-color: #ebebee !important; }
-}
-:root:not([data-theme="dark"]) .seg { background: #f1f1f3 !important; }
-:root:not([data-theme="dark"]) .xp-chip { background: #f5f5f7 !important; border-color: #e7e7ea !important; }
-@media (min-width: 960px) {
-  :root:not([data-theme="dark"]) .card, :root:not([data-theme="dark"]) .stat, :root:not([data-theme="dark"]) .w-card,
-  :root:not([data-theme="dark"]) .kpis > div, :root:not([data-theme="dark"]) .w-stats, :root:not([data-theme="dark"]) .hub-tile,
-  :root:not([data-theme="dark"]) .pc-card, :root:not([data-theme="dark"]) .subj { border-color: #ebebee !important; box-shadow: 0 4px 14px rgba(20,20,40,.04) !important; }
-  :root:not([data-theme="dark"]) .topnav { border-bottom-color: #ebebee !important; }
-  :root:not([data-theme="dark"]) .topnav-icon, :root:not([data-theme="dark"]) .topnav-add { border-color: #e7e7ea !important; }
-  :root:not([data-theme="dark"]) .card .kpis > div, :root:not([data-theme="dark"]) .card .stat { background: #f7f7f8 !important; }
-}
-
-/* =====================================================================
-   v30: main action buttons are solid blue (default "Clean" theme).
-   Orange stays for streaks, goals, progress and the hero card.
-   ===================================================================== */
-:root[data-color="clean"] { --btn: #2563eb; --btn-hover: #1d4ed8; }
-:root[data-color="clean"] button.primary, :root[data-color="clean"] .button.primary, :root[data-color="clean"] .primary,
-:root[data-color="clean"] .w-btn.dark {
-  background: var(--btn) !important; border-color: var(--btn) !important; color: #fff !important;
-  box-shadow: 0 4px 10px rgba(37,99,235,.18) !important;
-}
-:root[data-color="clean"] button.primary:hover, :root[data-color="clean"] .w-btn.dark:hover { background: var(--btn-hover) !important; }
-:root[data-color="clean"] .seg button.on { background: var(--btn) !important; color: #fff !important; box-shadow: 0 2px 5px rgba(37,99,235,.18) !important; }
-:root[data-color="clean"] .nav button.on { color: var(--btn) !important; }
-:root[data-color="clean"] .nav .fab-in { background: var(--btn) !important; box-shadow: 0 5px 14px rgba(37,99,235,.30) !important; }
-:root[data-color="clean"] .topnav-links button.on { color: var(--btn) !important; background: #eff4ff !important; }
-:root[data-color="clean"][data-theme="dark"] .topnav-links button.on { color: #8fb3ff !important; background: var(--raise) !important; }
-:root[data-color="clean"] .link, :root[data-color="clean"] .w-link { color: var(--btn) !important; }
-:root[data-color="clean"] .side-add { background: var(--btn) !important; }
-
-/* =====================================================================
    v31: kid journey (Today, Capture, Study cards, Test goal)
    ===================================================================== */
 .j-page { max-width: 720px; margin: 0 auto; }
@@ -1427,3 +1380,166 @@ input[type=range] { width: 100%; accent-color: #ee8a12; }
 :root[data-theme="dark"] .j-try { background: rgba(37,99,235,.15); color: #93b4ff; border-color: rgba(147,180,255,.4); }
 :root[data-theme="dark"] .j-tag { background: rgba(109,40,217,.2); color: #c4b5fd; }
 :root[data-theme="dark"] .j-ex { background: rgba(34,197,94,.1); }
+
+/* =====================================================================
+   v32: Kosha v1.242 look (27 Nov 2026) — DM Sans "KoshaText" (single
+   regular weight, no synthesis), off-white page, white cards with soft
+   shadow, orange gradient actions, white bottom bar with raised + button.
+   ===================================================================== */
+@font-face { font-family: "KoshaText"; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(/fonts/kosha-text-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "KoshaText"; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(/fonts/kosha-text-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "KoshaRupee"; font-style: normal; font-weight: 1 1000; font-display: swap; src: url(/fonts/kosha-rupee.woff2) format("woff2"); unicode-range: U+20B9; }
+
+:root, :root[data-theme="light"], :root:not([data-theme="dark"]) {
+  --bg: #f7f5f1 !important; --panel: #ffffff !important; --raise: #f3f0ea !important; --rule: #ebe6dd !important; --rule2: #f1ede6 !important;
+  --text: #1d2433 !important; --muted: #6b7280 !important; --soft: #f3f0ea !important;
+  --shadow: 0 1px 2px rgba(17,24,39,.04), 0 6px 20px rgba(17,24,39,.06) !important;
+  --accent-a: #f7b437 !important; --accent-b: #ee8a12 !important; --accent-soft: #fff3e0 !important; --accent-ink: #b45f06 !important;
+  --good: #1f9d55 !important; --over: #e5484d !important; --inc: #2f7fe0 !important;
+  --hero-a: #fff1dc !important; --hero-b: #fde7c8 !important; --nav-bg: rgba(255,255,255,.96) !important;
+  --w-page: #f7f5f1 !important; --w-ink: #1d2433 !important; --w-sub: #6b7280 !important; --w-mute: #6b7280 !important; --w-line: #ebe6dd !important; --w-line2: #f1ede6 !important;
+}
+:root[data-theme="dark"] {
+  --bg: #101318 !important; --panel: #191d24 !important; --raise: #222731 !important; --rule: #2a303b !important; --rule2: #232832 !important;
+  --text: #eef1f5 !important; --muted: #9aa3b0 !important; --soft: #222731 !important;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25) !important;
+  --accent-a: #f7b437 !important; --accent-b: #ee8a12 !important; --accent-soft: #3a2a12 !important; --accent-ink: #ffc46b !important;
+  --good: #4cc38a !important; --over: #ff6b6b !important; --inc: #6aa8ff !important;
+  --hero-a: #2a2116 !important; --hero-b: #1f2a1d !important; --nav-bg: rgba(25,29,36,.97) !important;
+  --w-page: #101318 !important; --w-ink: #eef1f5 !important; --w-sub: #9aa3b0 !important; --w-mute: #9aa3b0 !important; --w-line: #2a303b !important; --w-line2: #232832 !important;
+}
+html, body, .app, .bgv-plain, :root[data-bg] body { background: var(--bg) !important; color: var(--text) !important; }
+body, body *:not(svg):not(path):not(text):not(.icon):not(i.ic) {
+  font-family: "KoshaRupee", "KoshaText", "Noto Sans Kannada Variable", "Noto Sans Kannada", system-ui, -apple-system, Roboto, sans-serif !important;
+  letter-spacing: 0 !important; font-synthesis: none !important;
+}
+body { font-size: 16px; line-height: 1.42; -webkit-font-smoothing: antialiased; }
+.muted, small.muted, .small-text.muted { color: var(--muted) !important; }
+
+/* cards & tiles */
+.card, .stat, .subj, .hub-tile, .pc-card, .kpis > div, .w-card, .w-stats, .quick button, .classes button, .j-card, .note, .path-item {
+  background: var(--panel) !important; border: 1px solid var(--rule2) !important; border-radius: 20px !important; box-shadow: var(--shadow) !important;
+}
+.card .kpis > div, .card .stat, .card .card { box-shadow: none !important; background: var(--raise) !important; border-color: transparent !important; border-radius: 16px !important; }
+.note { background: var(--accent-soft) !important; border-color: transparent !important; box-shadow: none !important; }
+.tile, .v2-tile { border-radius: 12px !important; }
+
+/* buttons */
+button, .button { border-radius: 14px; }
+button:not(.primary):not(.ghost):not(.icon-btn):not(.fab):not(.on):not(.option):not(.j-step):not(.xp-head):not(.j-hero):not(.k-stat), .button:not(.primary) {
+  background: var(--panel); border: 1px solid var(--rule); color: var(--text);
+}
+button.primary, .button.primary, .primary, .w-btn.dark, .side-add {
+  background: linear-gradient(140deg, var(--accent-a), var(--accent-b)) !important; color: #fff !important; border: 1px solid transparent !important;
+  box-shadow: 0 6px 16px rgba(238,138,18,.28) !important; border-radius: 14px !important;
+}
+button.primary:disabled { opacity: .55; box-shadow: none !important; }
+button.ghost, .ghost { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.link, .w-link, a.link { color: var(--inc) !important; }
+
+/* segmented control → Kosha period pills */
+.seg { background: var(--raise) !important; border: 0 !important; border-radius: 999px !important; padding: 4px !important; }
+.seg button { border-radius: 999px !important; color: var(--muted) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.seg button.on { background: linear-gradient(140deg, var(--accent-a), var(--accent-b)) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(238,138,18,.28) !important; }
+.chips button.primary { box-shadow: none !important; }
+
+/* inputs */
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea {
+  background: var(--panel) !important; border: 1px solid var(--rule) !important; border-radius: 12px !important; color: var(--text) !important;
+}
+
+/* headings */
+h1 { font-size: 22px; font-weight: 700; }
+.sec-h h2, .card-head h3, .j-h b { font-size: 17px !important; font-weight: 700 !important; }
+.page-head h1 { font-size: 22px !important; font-weight: 700 !important; }
+
+/* app bar (phone) */
+.appbar { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.appbar .brand { font-size: 20px !important; font-weight: 800 !important; color: var(--text) !important; }
+.appbar .icon-btn { border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--text) !important; }
+
+/* hero greeting, exactly like Kosha's */
+.hero { background: linear-gradient(180deg, var(--bg) 0%, var(--hero-a) 30%, var(--hero-b) 100%) !important; border-radius: 0 0 28px 28px !important; }
+.hero-txt span { color: var(--muted) !important; font-size: 15px !important; }
+.hero-txt h1 { font-size: 27px !important; font-weight: 800 !important; }
+.hero-txt small { color: var(--muted) !important; font-size: 13.5px !important; }
+
+/* bottom bar + raised plus */
+.nav { background: var(--nav-bg) !important; border-top: 1px solid var(--rule2) !important; box-shadow: 0 -6px 24px rgba(17,24,39,.06) !important; backdrop-filter: none !important; }
+.nav button { color: var(--muted) !important; font-size: 10.5px !important; font-weight: 600 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.nav button.on { color: var(--accent-b) !important; }
+.nav .fab-in { width: 58px !important; height: 58px !important; margin-top: -24px !important; border-radius: 50% !important;
+  background: linear-gradient(140deg, var(--accent-a), var(--accent-b)) !important; color: #fff !important;
+  box-shadow: 0 10px 22px rgba(238,138,18,.42), 0 0 0 5px var(--bg) !important; }
+
+/* sheets / modals */
+.modal, .sheet { background: var(--panel) !important; border-radius: 22px 22px 0 0 !important; }
+@media (min-width: 960px) { .modal, .sheet { border-radius: 22px !important; } }
+
+/* desktop top navigation */
+@media (min-width: 960px) {
+  .topnav { background: var(--panel) !important; border-bottom: 1px solid var(--rule2) !important; }
+  .topnav-links button { color: var(--muted) !important; background: transparent !important; border: 0 !important; }
+  .topnav-links button.on { color: var(--accent-ink) !important; background: var(--accent-soft) !important; }
+  .topnav-icon, .topnav-add { border-color: var(--rule) !important; }
+}
+
+/* kid journey in Kosha style */
+.j-hero { background: var(--panel) !important; color: var(--text) !important; border: 1px solid var(--rule2) !important; box-shadow: var(--shadow) !important; border-radius: 20px !important; }
+.j-hero .j-hero-txt small { color: var(--muted) !important; opacity: 1; }
+.j-hero .j-ring circle:first-child { stroke: var(--raise); }
+.j-hero .j-ring circle:last-child { stroke: var(--accent-b); }
+.j-hero.calm { border-style: dashed !important; box-shadow: none !important; }
+.j-try { background: var(--accent-soft) !important; color: var(--accent-ink) !important; border: 1px dashed var(--accent-a) !important; }
+.j-step.next { background: var(--raise) !important; }
+.j-subjects button, .j-row3 button, .j-row2 button, .j-more button { border-radius: 18px !important; border: 1px solid var(--rule2) !important; box-shadow: var(--shadow); background: var(--panel) !important; }
+.j-subjects button.on { border: 2px solid var(--good) !important; background: color-mix(in srgb, var(--good) 8%, var(--panel)) !important; }
+.k-hero { position: relative; margin: -8px -16px 0; padding: 6px 16px 50px; min-height: 140px; overflow: hidden; border-radius: 0 0 28px 28px;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--hero-a) 30%, var(--hero-b) 100%); }
+.hero .hero-art, .k-hero .hero-art { display: block !important; }
+.k-hero .hero-art { position: absolute; right: -8px; bottom: 0; width: 62%; max-width: 270px; height: auto; }
+.k-hero .hero-txt { position: relative; z-index: 1; max-width: 62%; }
+.k-hero + .j-hero { position: relative; z-index: 1; margin-top: -38px !important; }
+.k-trio { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+.k-stat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 11px !important; border-radius: 18px !important; border: 1px solid var(--rule2) !important; box-shadow: var(--shadow) !important; text-align: left; color: var(--text); min-width: 0; margin: 0; }
+.k-stat .tile { width: 36px; height: 36px; border-radius: 11px !important; margin-bottom: 8px; background: var(--panel) !important; }
+.k-stat small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.k-stat b { font-size: 14.5px; font-weight: 800; }
+.k-stat.g { background: color-mix(in srgb, #1f9d55 9%, var(--panel)) !important; } .k-stat.g b { color: var(--good); }
+.k-stat.r { background: color-mix(in srgb, #e5484d 8%, var(--panel)) !important; } .k-stat.r b { color: var(--over); }
+.k-stat.b { background: color-mix(in srgb, #2f7fe0 9%, var(--panel)) !important; } .k-stat.b b { color: var(--inc); }
+.k-stat.a { background: color-mix(in srgb, #f29a1d 10%, var(--panel)) !important; } .k-stat.a b { color: var(--accent-ink); }
+.k-sec { display: flex; align-items: center; justify-content: space-between; margin: 20px 2px 10px; }
+.k-sec h2 { margin: 0; font-size: 17px !important; font-weight: 700 !important; }
+.k-sec button { background: none !important; border: 0 !important; color: var(--inc) !important; padding: 0; font-size: 15px; box-shadow: none !important; }
+@media (min-width: 960px) { .k-hero { margin: 0 0 0; border-radius: 28px; padding: 22px 28px 56px; } }
+.j-hero .j-ring { order: 2; } .j-hero > svg:last-child { order: 3; color: var(--muted); }
+.k-stat.a .tile { color: #f29a1d; }
+@media (max-width: 959px) {
+  .hero { position: relative !important; margin: 0 -16px 0 !important; padding: 14px 16px 46px !important; min-height: 150px !important; overflow: hidden !important; border-radius: 0 0 28px 28px !important; }
+  .hero .hero-art { position: absolute; right: -8px; bottom: 0; width: 62%; max-width: 270px; }
+  .hero .hero-txt { max-width: 62%; }
+  .hero-txt span { font-size: 15px !important; font-weight: 400 !important; color: var(--muted) !important; }
+  .k-hero { margin: -4px -16px 0; }
+}
+@media (min-width: 960px) {
+  .hero { position: relative; overflow: hidden; border-radius: 28px !important; padding: 26px 30px 54px !important; margin: 0 0 14px !important; min-height: 160px; }
+  .hero .hero-art { position: absolute; right: 30px; bottom: 0; width: 300px; }
+  .k-hero { margin: 0; border-radius: 28px; }
+  .k-hero .hero-art { width: 300px; right: 30px; }
+}
+.xp-chip { background: var(--accent-soft) !important; color: var(--accent-ink) !important; border: 0 !important; }
+.topnav-brand, .xp-head { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+@media (min-width: 960px) {
+  .k-hero { min-height: 200px; padding: 26px 30px 70px !important; }
+  .k-hero .hero-art { width: 320px; max-width: none; right: 40px; bottom: 30px; }
+  .k-hero + .j-hero { margin-top: -54px !important; }
+}
+@media (min-width: 960px) {
+  .k-hero { min-height: 170px; padding: 28px 30px 28px !important; }
+  .k-hero .hero-art { bottom: 0; width: 300px; }
+  .k-hero + .j-hero { margin-top: 14px !important; }
+}
+@media (min-width: 960px) { .k-hero .hero-art, .hero .hero-art { top: auto !important; bottom: 0 !important; width: 250px !important; } }

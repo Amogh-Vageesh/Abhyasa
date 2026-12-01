@@ -50,7 +50,7 @@ export function applyTheme() {
   // window / status bar colour follows the page background, not the accent
   let m = document.querySelector('meta[name="theme-color"]');
   if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
-  m.content = dark ? '#17140f' : '#ffffff';
+  m.content = dark ? '#101318' : '#f7f5f1';
 }
 applyTheme();
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);

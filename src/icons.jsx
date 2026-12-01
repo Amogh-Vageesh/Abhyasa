@@ -42,7 +42,7 @@ export function Icon({ name, size = 22, className = '' }) {
 }
 
 const TONES = {
-  amber: '#f29a1d', green: '#1f9d55', red: '#e5484d', blue: '#2f7fe0', purple: '#8b5cf6', teal: '#0f9f9a', pink: '#d6457a', gray: '#6b7280'
+  amber: '#f29a1d', green: '#1f9d55', red: '#e5484d', blue: '#2f7fe0', purple: '#8b5cf6', teal: '#0f9f9a', pink: '#d6457a', gray: '#6b7280', indigo: '#5b6ee1', orange: '#f97316'
 };
 export function Tile({ icon, tone = 'amber', round = false, size }) {
   const c = TONES[tone] || tone;

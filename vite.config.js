@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Abhyasa',
         short_name: 'Abhyasa',
         description: 'Daily study routine, practice, tests and revision',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: '#f7f5f1',
+        background_color: '#f7f5f1',
         display: 'standalone',
         start_url: '/',
         icons: [

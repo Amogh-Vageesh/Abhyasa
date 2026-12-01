@@ -212,7 +212,7 @@ export function Main({ me }) {
             <button className="topnav-add" onClick={() => setSheet('fab')}><Icon name="plus" size={18} /> Add</button>
             {xp && <button className="topnav-level" onClick={() => go('badges')}><Icon name="trophy" size={16} />Level {xp.level} · {xp.name}</button>}
             <button className="topnav-icon" aria-label="Calendar" onClick={() => go('calendar')}><Icon name="bell" size={19} />{(hasNote || allEvents(F).some((e) => e.date === today)) && <span className="dot" />}</button>
-            <button className="topnav-me" aria-label="More" onClick={() => go('more')}><Avatar name={me.name} tone={isParent ? 'purple' : 'blue'} size={38} /></button>
+            <button className="topnav-me" aria-label="More" onClick={() => go('more')}><Avatar name={me.name} tone={isParent ? 'purple' : 'indigo'} size={38} /></button>
           </div>
         </div>
       </header>
@@ -229,7 +229,7 @@ export function Main({ me }) {
           <span className="sp" />
           {xp && <button className="xp-head" onClick={() => go('badges')} aria-label="Level"><span className="xp-chip">⭐ {xp.level}</span><span className="xp-stack"><small>{xp.name}</small><span className="progress"><span style={{ width: `${Math.round((xp.into / xp.span) * 100)}%` }} /></span></span></button>}
           <button className="icon-btn" aria-label="Calendar" onClick={() => go('calendar')}><Icon name="bell" />{(hasNote || allEvents(F).some((e) => e.date === today)) && <span className="dot" />}</button>
-          <button className="icon-btn mobile-only" aria-label="More" onClick={() => go('more')}><Avatar name={me.name} tone={isParent ? 'purple' : 'blue'} size={38} /></button>
+          <button className="icon-btn mobile-only" aria-label="More" onClick={() => go('more')}><Avatar name={me.name} tone={isParent ? 'purple' : 'indigo'} size={38} /></button>
         </header>
         <main key={tab}><UpdateBanner />{page}</main>
         <nav className="nav">
